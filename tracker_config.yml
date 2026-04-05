@@ -1,0 +1,24 @@
+%YAML:1.0
+NvMultiObjectTracker:
+  useUniqueID: 1
+  maxTargetsPerStream: 150
+  enableBatchProcess: 1
+  
+  DeepSORT:
+    # 這裡請替換為你的 Re-ID 模型路徑
+    reidModelPath: /opt/nvidia/deepstream/deepstream/samples/models/Tracker/resnet50_market1501.onnx
+    reidModelInputWidth: 128
+    reidModelInputHeight: 256
+    reidModelBatchSize: 100
+    reidModelColorFormat: 0  # RGB
+    minMatchingScore: 0.3
+    maxCosineDist: 0.3
+    
+    # CRITICAL: 開啟 Re-ID Tensor 導出
+    outputReidTensor: 1
+    
+    maxShadowTrackingAge: 30
+    probationAge: 3
+    earlyTerminationAge: 1
+    stateEstimatorType: 1
+    dataAssociatorType: 2

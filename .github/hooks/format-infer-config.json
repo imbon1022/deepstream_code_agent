@@ -1,0 +1,12 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "type": "command",
+        "command": "python .github/scripts/format-infer-config.py",
+        "timeout": 10,
+        "description": "Ensure generated DeepStream config files use correct key-value formatting."
+      }
+    ]
+  }
+}
