@@ -1,0 +1,17 @@
+property:
+  gpu-id: 0
+  net-scale-factor: 1.0
+  # 使用和 Tracker 一模一樣的 ReID 模型來提取特徵
+  onnx-file: /opt/nvidia/deepstream/deepstream/samples/models/Tracker/resnet50_market1501_aicity156.onnx
+  model-engine-file: /opt/nvidia/deepstream/deepstream/samples/models/Tracker/resnet50_market1501_aicity156.onnx_b100_gpu0_fp16.engine
+  infer-dims: 3;256;128
+  network-mode: 2 # FP16
+  process-mode: 2 # 2=Secondary (SGIE)，會對前面的 Bounding Box 進行切割與推論
+  network-type: 100 # Custom / Feature Extractor
+  gie-unique-id: 2
+  operate-on-gie-id: 1
+  # 根據你的主模型對應人員的 class_id (TrafficCamNet 是 2, PeopleNet 是 0)
+  # 目前我們使用的是 PeopleNet，所以是 0
+  operate-on-class-ids: 0
+  output-tensor-meta: 1 # 強制將輸出存為 NVDSINFER_TENSOR_OUTPUT_META，這樣就能用 tensor_items 取出！
+  maintain-aspect-ratio: 1

@@ -1,16 +1,17 @@
 property:
   gpu-id: 0
   net-scale-factor: 0.0039215697906911373
-  # 這裡請替換為你的 YOLO 模型路徑
-  onnx-file: /path/to/yolov8s.onnx
-  infer-dims: 3;640;640
-  network-mode: 0 # FP32
-  num-detected-classes: 80
+  # 使用 DeepStream 預設內建範例模型
+  onnx-file: /opt/nvidia/deepstream/deepstream/samples/models/peoplenet/resnet34_peoplenet_int8.onnx
+  labelfile-path: /opt/nvidia/deepstream/deepstream/samples/models/peoplenet/labels.txt
+  infer-dims: 3;544;960
+  network-mode: 2 # FP16
+  num-detected-classes: 3
   interval: 0
   gie-unique-id: 1
   process-mode: 1
   network-type: 0
-  cluster-mode: 2 # 根據 copilot-instructions.md，YOLOv8 對應 Cluster-mode 2 (NMS)
+  cluster-mode: 2 # Peoplenet 常用的 NMS clustering
   maintain-aspect-ratio: 1
   symmetric-padding: 1
 
